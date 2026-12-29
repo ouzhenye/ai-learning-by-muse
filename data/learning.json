@@ -343,6 +343,300 @@
           "correct": true
         }
       ]
+    },
+    {
+      "day": 2,
+      "date": "2026-12-29",
+      "theme": "Python最小基础与开发环境",
+      "stage": "第1-2周：AI全景、Python基础与大模型API",
+      "score": {
+        "answered": 0,
+        "correct": 0,
+        "total": 10
+      },
+      "points": [
+        {
+          "id": "AI-D002-01",
+          "type": "核心概念",
+          "title": "温度参数决定从概率分布里怎么挑下一个Token",
+          "concept_tags": [
+            "sampling-temperature",
+            "probability-distribution"
+          ],
+          "summary": "巩固：模型先算出下一个Token的概率分布，温度决定挑选方式——低温更常选最高概率的词、输出稳定，高温更常选低概率的词、输出发散，但两者都不做事实核查。",
+          "example": "写客服回复把temperature设低（如0.2）求稳定；头脑风暴设高（如0.9）求多样。同一问题低温时多次回答接近，高温时差异明显。",
+          "pitfall": "温度调低只是更保守、更重复，不等于更正确；事实错误在低温下照样会出现，只是每次错得更一致。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D002-02",
+          "type": "核心概念",
+          "title": "改变模型行为的三条路：提示、检索、微调",
+          "concept_tags": [
+            "prompting-vs-rag-vs-finetuning",
+            "behavior-change-paths"
+          ],
+          "summary": "巩固：提示是在推理时给指令，检索是推理时喂资料，微调才是用数据继续训练、改变参数；三者成本和效果递增，入门先用前两条。",
+          "example": "让模型按固定格式回答用提示；让它答公司内部文档用检索（RAG）；让它长期模仿某种文风且提示压不住时，才考虑微调。",
+          "pitfall": "不要一上来就微调：多数“模型答不好”是提示不清或缺资料，微调解决不了缺失的最新事实。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D002-03",
+          "type": "核心概念",
+          "title": "变量是贴在数据上的名字，类型决定能做什么运算",
+          "concept_tags": [
+            "python-variables",
+            "python-types"
+          ],
+          "summary": "Python里变量不用预先声明类型，赋值即绑定名字；常见类型有str（文本）、int/float（数字）、bool（真假）、None（空），类型不同可做的运算不同。",
+          "example": "model = \"gpt-x\" 是字符串，temperature = 0.7 是浮点数，stream = True 是布尔值；\"温度\" + 0.7 会报错，要先用str()转换或用f-string拼接。",
+          "pitfall": "把数字写成字符串（如 \"0.7\"）传给API，常导致参数校验失败；看报错先查类型，用type(x)确认。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D002-04",
+          "type": "核心概念",
+          "title": "列表装有序的一串，字典装键值对",
+          "concept_tags": [
+            "python-list",
+            "python-dict"
+          ],
+          "summary": "列表（list）用方括号、按顺序存多个元素、靠下标取值；字典（dict）用花括号、靠键取值，是组织API请求与响应的主力结构。",
+          "example": "messages = [{\"role\": \"user\", \"content\": \"你好\"}] 是“列表里套字典”；messages[0][\"content\"] 取到“你好”。",
+          "pitfall": "下标从0开始；字典取不存在的键会抛KeyError，不确定时用d.get(\"键\", 默认值)更稳。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D002-05",
+          "type": "核心概念",
+          "title": "函数把一段逻辑打包，靠参数进、返回值出",
+          "concept_tags": [
+            "python-function",
+            "return-value"
+          ],
+          "summary": "用def定义函数，括号里是参数，return把结果交回调用处；没有return的函数返回None。把调用API的逻辑写成函数，改一处、处处生效。",
+          "example": "def ask(question): ... return answer；之后 reply = ask(\"什么是Token\") 就能拿到返回值继续处理。",
+          "pitfall": "只print不return，调用处拿不到结果；print是给人看的，return是给程序用的，两者别混。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D002-06",
+          "type": "案例",
+          "title": "虚拟环境给每个项目一间独立的工具房",
+          "concept_tags": [
+            "venv",
+            "pip-package-management"
+          ],
+          "summary": "用python -m venv .venv为项目创建独立环境，激活后用pip install装包，包只进这个项目、不污染系统Python，换机器照requirements.txt重装即可。",
+          "example": "python -m venv .venv 后激活环境，再 pip install requests；pip freeze > requirements.txt 记录依赖版本。",
+          "pitfall": "装了包却报ModuleNotFoundError，多半是没激活虚拟环境、包装进了另一个Python；先看终端提示符有没有(.venv)。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D002-07",
+          "type": "代码",
+          "title": "JSON与Python字典互转：dumps和loads",
+          "concept_tags": [
+            "json-dumps-loads",
+            "serialization"
+          ],
+          "summary": "API收发的是JSON文本，Python里操作的是字典；json.dumps把字典转成JSON字符串发送，json.loads把返回的JSON字符串解析回字典。",
+          "example": "import json; payload = json.dumps({\"model\": \"gpt-x\", \"temperature\": 0.2}); data = json.loads(response_text); print(data[\"choices\"][0][\"message\"][\"content\"])",
+          "pitfall": "JSON里的true/false/null对应Python的True/False/None，手写JSON字符串容易写错，交给dumps生成最保险。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D002-08",
+          "type": "底层原理",
+          "title": "Python逐行解释执行，缩进就是代码结构",
+          "concept_tags": [
+            "python-interpreter",
+            "indentation"
+          ],
+          "summary": "Python由解释器逐行读代码并执行，不需要先编译；代码块靠缩进划分层级（通常4个空格），缩进错位等于逻辑错位。",
+          "example": "if temperature > 1: 的下一行必须缩进才属于这个判断；少缩进一行，报错IndentationError或逻辑悄悄改变。",
+          "pitfall": "混用Tab和空格缩进会报TabError；编辑器里统一设为4空格，并开启显示空白字符。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D002-09",
+          "type": "常见避坑",
+          "title": "列表和字典赋值是共享同一份数据",
+          "concept_tags": [
+            "mutable-reference",
+            "copy-pitfall"
+          ],
+          "summary": "把列表或字典赋给另一个变量，两个名字指向同一份数据，改一个另一个也变；想独立副本要用.copy()或copy.deepcopy()。",
+          "example": "a = [{\"role\": \"user\"}]; b = a; b.append({\"role\": \"assistant\"}) 后，a的长度也变成2——构造多轮messages时最容易中招。",
+          "pitfall": "函数默认参数写成def f(items=[])会在多次调用间共享同一列表，应写items=None再在函数内建新列表。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D002-10",
+          "type": "小练习",
+          "title": "亲手拼一条messages并打印成JSON",
+          "concept_tags": [
+            "exercise-build-messages-json"
+          ],
+          "summary": "在本地新建虚拟环境，写一个函数接收问题、返回包含system与user两条消息的列表，再用json.dumps打印出来检查结构。",
+          "example": "目标输出形如 [{\"role\": \"system\", \"content\": \"你是简洁的助手\"}, {\"role\": \"user\", \"content\": \"什么是Token\"}]，并故意改一次问题验证函数可复用。",
+          "pitfall": "练习重点是看清“列表套字典”与JSON文本的区别；打印时加ensure_ascii=False可让中文正常显示。",
+          "mastery": "未学",
+          "favorite": false
+        }
+      ],
+      "quiz": [
+        {
+          "point_id": "AI-D002-01",
+          "question": "把temperature从0.9调到0.1后，模型回答变得每次都差不多，但仍可能答错事实。正确理解是？",
+          "options": [
+            "A. 低温让模型开始核查事实，所以更可信",
+            "B. 低温更常选最高概率的Token，输出更稳定，但不做事实核查",
+            "C. 低温等于重新训练了模型",
+            "D. 低温会扩大上下文窗口"
+          ],
+          "answer": "B",
+          "explanation": "温度只改变从概率分布中挑选Token的方式，稳定不等于正确。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D002-02",
+          "question": "你想让模型回答公司最新版产品手册里的内容，手册每月更新。最合适的路径是？",
+          "options": [
+            "A. 微调一次，模型就永远记得手册",
+            "B. 把温度调高，让模型自己想起来",
+            "C. 推理时检索手册相关段落喂给模型（RAG）",
+            "D. 换更大的上下文窗口并反复提问"
+          ],
+          "answer": "C",
+          "explanation": "最新、易变的资料靠推理时检索喂入；微调改的是参数，追不上每月更新。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D002-03",
+          "question": "代码 temperature = \"0.7\" 传给API后报参数类型错误。原因是？",
+          "options": [
+            "A. 0.7这个数值太大了",
+            "B. 变量名不能叫temperature",
+            "C. API只接受整数",
+            "D. 它被写成了字符串类型，而不是浮点数"
+          ],
+          "answer": "D",
+          "explanation": "加引号就是字符串；类型决定运算与校验，数字参数不要加引号。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D002-04",
+          "question": "messages = [{\"role\": \"user\", \"content\": \"你好\"}]，想取出“你好”应该写？",
+          "options": [
+            "A. messages[0][\"content\"]",
+            "B. messages[\"content\"][0]",
+            "C. messages.content",
+            "D. messages[1][\"content\"]"
+          ],
+          "answer": "A",
+          "explanation": "列表先用下标0取第一个字典，再用键\"content\"取值。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D002-05",
+          "question": "函数里写了print(answer)但没有return，reply = ask(\"问题\") 后reply的值是？",
+          "options": [
+            "A. answer的内容",
+            "B. 空字符串",
+            "C. None",
+            "D. 程序直接报错"
+          ],
+          "answer": "C",
+          "explanation": "没有return的函数返回None；print只是显示，不把结果交回调用处。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D002-06",
+          "question": "明明pip install requests成功，运行脚本却报ModuleNotFoundError。最常见的原因是？",
+          "options": [
+            "A. requests这个包不存在",
+            "B. 没激活项目的虚拟环境，包装进了另一个Python",
+            "C. 脚本文件名不能叫main.py",
+            "D. 需要先重启电脑"
+          ],
+          "answer": "B",
+          "explanation": "每个虚拟环境是独立的工具房，装包和运行必须在同一个环境里。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D002-07",
+          "question": "拿到API返回的JSON字符串后，想在Python里按字典方式取字段，应该用？",
+          "options": [
+            "A. json.dumps(返回文本)",
+            "B. str(返回文本)",
+            "C. print(返回文本)",
+            "D. json.loads(返回文本)"
+          ],
+          "answer": "D",
+          "explanation": "loads把JSON文本解析成字典；dumps方向相反，是把字典转成JSON文本。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D002-08",
+          "question": "一段if判断下的代码少缩进了一格，Python会怎样？",
+          "options": [
+            "A. 自动按大括号推断结构",
+            "B. 报IndentationError或把这行算到判断之外，逻辑改变",
+            "C. 忽略缩进，照常按原意执行",
+            "D. 把整段代码跳过不执行"
+          ],
+          "answer": "B",
+          "explanation": "Python靠缩进划分代码块，缩进错位就是结构错位。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D002-09",
+          "question": "a = [1, 2]; b = a; b.append(3) 后，a的值是？",
+          "options": [
+            "A. [1, 2]，因为b是副本",
+            "B. 报错，列表不能赋值给另一个变量",
+            "C. [1, 2, 3]，因为a和b指向同一份列表",
+            "D. [3]，因为append会清空原列表"
+          ],
+          "answer": "C",
+          "explanation": "列表赋值共享同一份数据，要独立副本需用.copy()。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D002-10",
+          "question": "练习里用json.dumps打印messages时中文变成\\uXXXX，最直接的解决办法是？",
+          "options": [
+            "A. 给dumps加ensure_ascii=False",
+            "B. 把中文先翻译成英文",
+            "C. 改用print直接打印字典并放弃JSON",
+            "D. 把文件编码改成二进制"
+          ],
+          "answer": "A",
+          "explanation": "ensure_ascii=False让中文以原样输出，结构本身没有错。",
+          "user_answer": null,
+          "correct": null
+        }
+      ]
     }
   ],
   "note": "本仓库由 Muse 每日自动生成并同步，包含学习内容与作答记录（得分、错题、掌握度），经用户确认公开发布。"
