@@ -350,8 +350,8 @@
       "theme": "Python最小基础与开发环境",
       "stage": "第1-2周：AI全景、Python基础与大模型API",
       "score": {
-        "answered": 0,
-        "correct": 0,
+        "answered": 10,
+        "correct": 7,
         "total": 10
       },
       "points": [
@@ -366,7 +366,7 @@
           "summary": "巩固：模型先算出下一个Token的概率分布，温度决定挑选方式——低温更常选最高概率的词、输出稳定，高温更常选低概率的词、输出发散，但两者都不做事实核查。",
           "example": "写客服回复把temperature设低（如0.2）求稳定；头脑风暴设高（如0.9）求多样。同一问题低温时多次回答接近，高温时差异明显。",
           "pitfall": "温度调低只是更保守、更重复，不等于更正确；事实错误在低温下照样会出现，只是每次错得更一致。",
-          "mastery": "未学",
+          "mastery": "已懂",
           "favorite": false
         },
         {
@@ -380,7 +380,7 @@
           "summary": "巩固：提示是在推理时给指令，检索是推理时喂资料，微调才是用数据继续训练、改变参数；三者成本和效果递增，入门先用前两条。",
           "example": "让模型按固定格式回答用提示；让它答公司内部文档用检索（RAG）；让它长期模仿某种文风且提示压不住时，才考虑微调。",
           "pitfall": "不要一上来就微调：多数“模型答不好”是提示不清或缺资料，微调解决不了缺失的最新事实。",
-          "mastery": "未学",
+          "mastery": "已懂",
           "favorite": false
         },
         {
@@ -394,7 +394,7 @@
           "summary": "Python里变量不用预先声明类型，赋值即绑定名字；常见类型有str（文本）、int/float（数字）、bool（真假）、None（空），类型不同可做的运算不同。",
           "example": "model = \"gpt-x\" 是字符串，temperature = 0.7 是浮点数，stream = True 是布尔值；\"温度\" + 0.7 会报错，要先用str()转换或用f-string拼接。",
           "pitfall": "把数字写成字符串（如 \"0.7\"）传给API，常导致参数校验失败；看报错先查类型，用type(x)确认。",
-          "mastery": "未学",
+          "mastery": "已懂",
           "favorite": false
         },
         {
@@ -408,7 +408,7 @@
           "summary": "列表（list）用方括号、按顺序存多个元素、靠下标取值；字典（dict）用花括号、靠键取值，是组织API请求与响应的主力结构。",
           "example": "messages = [{\"role\": \"user\", \"content\": \"你好\"}] 是“列表里套字典”；messages[0][\"content\"] 取到“你好”。",
           "pitfall": "下标从0开始；字典取不存在的键会抛KeyError，不确定时用d.get(\"键\", 默认值)更稳。",
-          "mastery": "未学",
+          "mastery": "已懂",
           "favorite": false
         },
         {
@@ -422,7 +422,7 @@
           "summary": "用def定义函数，括号里是参数，return把结果交回调用处；没有return的函数返回None。把调用API的逻辑写成函数，改一处、处处生效。",
           "example": "def ask(question): ... return answer；之后 reply = ask(\"什么是Token\") 就能拿到返回值继续处理。",
           "pitfall": "只print不return，调用处拿不到结果；print是给人看的，return是给程序用的，两者别混。",
-          "mastery": "未学",
+          "mastery": "已懂",
           "favorite": false
         },
         {
@@ -436,7 +436,7 @@
           "summary": "用python -m venv .venv为项目创建独立环境，激活后用pip install装包，包只进这个项目、不污染系统Python，换机器照requirements.txt重装即可。",
           "example": "python -m venv .venv 后激活环境，再 pip install requests；pip freeze > requirements.txt 记录依赖版本。",
           "pitfall": "装了包却报ModuleNotFoundError，多半是没激活虚拟环境、包装进了另一个Python；先看终端提示符有没有(.venv)。",
-          "mastery": "未学",
+          "mastery": "已懂",
           "favorite": false
         },
         {
@@ -450,7 +450,7 @@
           "summary": "API收发的是JSON文本，Python里操作的是字典；json.dumps把字典转成JSON字符串发送，json.loads把返回的JSON字符串解析回字典。",
           "example": "import json; payload = json.dumps({\"model\": \"gpt-x\", \"temperature\": 0.2}); data = json.loads(response_text); print(data[\"choices\"][0][\"message\"][\"content\"])",
           "pitfall": "JSON里的true/false/null对应Python的True/False/None，手写JSON字符串容易写错，交给dumps生成最保险。",
-          "mastery": "未学",
+          "mastery": "已懂",
           "favorite": false
         },
         {
@@ -464,7 +464,7 @@
           "summary": "Python由解释器逐行读代码并执行，不需要先编译；代码块靠缩进划分层级（通常4个空格），缩进错位等于逻辑错位。",
           "example": "if temperature > 1: 的下一行必须缩进才属于这个判断；少缩进一行，报错IndentationError或逻辑悄悄改变。",
           "pitfall": "混用Tab和空格缩进会报TabError；编辑器里统一设为4空格，并开启显示空白字符。",
-          "mastery": "未学",
+          "mastery": "已懂",
           "favorite": false
         },
         {
@@ -478,7 +478,7 @@
           "summary": "把列表或字典赋给另一个变量，两个名字指向同一份数据，改一个另一个也变；想独立副本要用.copy()或copy.deepcopy()。",
           "example": "a = [{\"role\": \"user\"}]; b = a; b.append({\"role\": \"assistant\"}) 后，a的长度也变成2——构造多轮messages时最容易中招。",
           "pitfall": "函数默认参数写成def f(items=[])会在多次调用间共享同一列表，应写items=None再在函数内建新列表。",
-          "mastery": "未学",
+          "mastery": "已懂",
           "favorite": false
         },
         {
@@ -491,7 +491,7 @@
           "summary": "在本地新建虚拟环境，写一个函数接收问题、返回包含system与user两条消息的列表，再用json.dumps打印出来检查结构。",
           "example": "目标输出形如 [{\"role\": \"system\", \"content\": \"你是简洁的助手\"}, {\"role\": \"user\", \"content\": \"什么是Token\"}]，并故意改一次问题验证函数可复用。",
           "pitfall": "练习重点是看清“列表套字典”与JSON文本的区别；打印时加ensure_ascii=False可让中文正常显示。",
-          "mastery": "未学",
+          "mastery": "已懂",
           "favorite": false
         }
       ],
@@ -507,8 +507,8 @@
           ],
           "answer": "B",
           "explanation": "温度只改变从概率分布中挑选Token的方式，稳定不等于正确。",
-          "user_answer": null,
-          "correct": null
+          "user_answer": "A",
+          "correct": false
         },
         {
           "point_id": "AI-D002-02",
@@ -521,8 +521,8 @@
           ],
           "answer": "C",
           "explanation": "最新、易变的资料靠推理时检索喂入；微调改的是参数，追不上每月更新。",
-          "user_answer": null,
-          "correct": null
+          "user_answer": "C",
+          "correct": true
         },
         {
           "point_id": "AI-D002-03",
@@ -535,8 +535,8 @@
           ],
           "answer": "D",
           "explanation": "加引号就是字符串；类型决定运算与校验，数字参数不要加引号。",
-          "user_answer": null,
-          "correct": null
+          "user_answer": "D",
+          "correct": true
         },
         {
           "point_id": "AI-D002-04",
@@ -549,8 +549,8 @@
           ],
           "answer": "A",
           "explanation": "列表先用下标0取第一个字典，再用键\"content\"取值。",
-          "user_answer": null,
-          "correct": null
+          "user_answer": "A",
+          "correct": true
         },
         {
           "point_id": "AI-D002-05",
@@ -563,8 +563,8 @@
           ],
           "answer": "C",
           "explanation": "没有return的函数返回None；print只是显示，不把结果交回调用处。",
-          "user_answer": null,
-          "correct": null
+          "user_answer": "B",
+          "correct": false
         },
         {
           "point_id": "AI-D002-06",
@@ -577,8 +577,8 @@
           ],
           "answer": "B",
           "explanation": "每个虚拟环境是独立的工具房，装包和运行必须在同一个环境里。",
-          "user_answer": null,
-          "correct": null
+          "user_answer": "B",
+          "correct": true
         },
         {
           "point_id": "AI-D002-07",
@@ -591,8 +591,8 @@
           ],
           "answer": "D",
           "explanation": "loads把JSON文本解析成字典；dumps方向相反，是把字典转成JSON文本。",
-          "user_answer": null,
-          "correct": null
+          "user_answer": "A",
+          "correct": false
         },
         {
           "point_id": "AI-D002-08",
@@ -605,8 +605,8 @@
           ],
           "answer": "B",
           "explanation": "Python靠缩进划分代码块，缩进错位就是结构错位。",
-          "user_answer": null,
-          "correct": null
+          "user_answer": "B",
+          "correct": true
         },
         {
           "point_id": "AI-D002-09",
@@ -619,8 +619,8 @@
           ],
           "answer": "C",
           "explanation": "列表赋值共享同一份数据，要独立副本需用.copy()。",
-          "user_answer": null,
-          "correct": null
+          "user_answer": "C",
+          "correct": true
         },
         {
           "point_id": "AI-D002-10",
@@ -633,6 +633,303 @@
           ],
           "answer": "A",
           "explanation": "ensure_ascii=False让中文以原样输出，结构本身没有错。",
+          "user_answer": "A",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-12-30",
+      "theme": "大模型API调用实战：HTTP请求、响应解析、状态码、错误处理与重试",
+      "stage": "第1-2周：AI全景、Python基础与大模型API",
+      "score": {
+        "answered": 0,
+        "correct": 0,
+        "total": 10
+      },
+      "points": [
+        {
+          "id": "AI-D003-01",
+          "type": "核心概念",
+          "title": "top_p与温度共同决定采样，低温不等于确定且正确",
+          "concept_tags": [
+            "top-p",
+            "nucleus-sampling",
+            "sampling-determinism"
+          ],
+          "summary": "巩固：top_p是只在累计概率达到阈值的候选Token集合里采样，它与温度共同决定输出的发散程度；低温只是更稳定，既不保证每次完全一致，也不保证事实正确。",
+          "example": "客服场景常把temperature设低、top_p也设得较保守求稳定；创意写作则放宽两者。即使温度很低，服务端实现与浮点计算的细微差异也可能让两次输出不完全相同。",
+          "pitfall": "不要同时把temperature和top_p都大幅调动后猜效果；一次只改一个参数，并用多组样本评估，而不是看单次回答下结论。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D003-02",
+          "type": "核心概念",
+          "title": "发送用json=传字典，接收用response.json()取字典",
+          "concept_tags": [
+            "requests-json-param",
+            "response-json-method"
+          ],
+          "summary": "巩固：发送时把Python字典交给requests的json=参数由它序列化为JSON请求体，接收时用response.json()把JSON响应解析回字典，方向正好相反。",
+          "example": "resp = requests.post(url, json=payload, timeout=30) 发送字典；成功后 data = resp.json() 得到字典，再取 data[\"choices\"][0][\"message\"][\"content\"]。",
+          "pitfall": "不要把payload先dumps成字符串再塞给json=，那样会多包一层字符串；也不要对已经是字典的data再调用loads。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D003-03",
+          "type": "核心概念",
+          "title": "一次API请求由方法、地址、请求头、请求体组成",
+          "concept_tags": [
+            "http-request-structure",
+            "endpoint-headers-body"
+          ],
+          "summary": "一次大模型API调用通常是HTTP POST请求：方法与接口地址决定做什么，请求头携带鉴权与内容类型，请求体以JSON携带模型与messages等参数。",
+          "example": "POST到聊天补全接口，headers里放Content-Type: application/json与Authorization，body里放model、messages、temperature等参数。",
+          "pitfall": "把参数放进URL查询串、漏掉Content-Type或把密钥放进body，都是常见对接错误；先对照接口文档逐项核对四要素。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D003-04",
+          "type": "核心概念",
+          "title": "状态码先分2xx、4xx、5xx，再看错误详情",
+          "concept_tags": [
+            "http-status-codes",
+            "api-error-classes"
+          ],
+          "summary": "状态码先分大类：2xx表示成功，4xx多为请求方的问题（参数、鉴权、限流），5xx多为服务端问题；定位时再结合响应体的错误详情。",
+          "example": "400多为参数不合法，401多为密钥无效或缺失，403多为无权限，429为触发限流，500/502/503多为服务端或网关暂时异常。",
+          "pitfall": "只看状态码不够，同一状态码下还要读响应体里的错误信息定位具体参数；但日志里绝不能打印完整的Authorization头。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D003-05",
+          "type": "核心概念",
+          "title": "超时是网络异常，状态码错误是已收到响应",
+          "concept_tags": [
+            "request-timeout",
+            "connection-error-vs-http-error"
+          ],
+          "summary": "超时和连接失败是没拿到正常HTTP响应的网络层异常，状态码错误是已收到响应的业务层结果，两类错误要用不同的处理分支。",
+          "example": "requests.post(url, json=payload, timeout=30) 表示等待超过30秒就抛超时异常；若返回429，则是已收到HTTP响应、由状态码处理。",
+          "pitfall": "不设timeout时程序可能长时间挂死；超时也不等于服务端没处理，盲目立刻重发可能造成重复请求与重复计费。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D003-06",
+          "type": "案例",
+          "title": "解析响应要同时看回复、结束原因和用量",
+          "concept_tags": [
+            "response-parsing",
+            "finish-reason",
+            "usage-tokens"
+          ],
+          "summary": "解析响应不只取回复文本，还要看finish_reason判断是正常结束还是被截断，并用usage统计Token消耗，为成本与长度控制留数据。",
+          "example": "先确认状态码成功，再取choices[0].message.content作为回复，同时记录usage里的输入/输出Token数和finish_reason是否为stop。",
+          "pitfall": "finish_reason为length说明输出被长度上限截断，不能把半截回答当完整结果；取字段前先判空，避免空choices导致下标错误。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D003-07",
+          "type": "代码",
+          "title": "只重试暂时性错误，并用指数退避拉开间隔",
+          "concept_tags": [
+            "retry-backoff",
+            "retryable-errors"
+          ],
+          "summary": "只对429和5xx等暂时性错误做有限次重试，等待时间按指数退避递增；成功时用return把结果交回调用处，确定性错误直接失败并保留状态码。",
+          "example": "for attempt in range(3):\n    resp = requests.post(url, json=payload, timeout=30)\n    if resp.status_code == 200:\n        return resp.json()\n    if resp.status_code not in (429, 500, 502, 503):\n        break\n    time.sleep(2 ** attempt)\nraise RuntimeError(resp.status_code)",
+          "pitfall": "400、401这类请求本身的问题重试多少次都不会变好；重试次数要有上限，等待时间要递增，避免把限流打得更严重。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D003-08",
+          "type": "底层原理",
+          "title": "API慢在哪里：首Token延迟与逐Token生成",
+          "concept_tags": [
+            "api-latency",
+            "time-to-first-token",
+            "generation-speed"
+          ],
+          "summary": "API延迟由网络往返、服务端排队、处理输入和逐Token生成输出共同构成，输出越长总时长通常越久，因此要区分首Token延迟与生成速度。",
+          "example": "同样的问题要求输出50字和输出1000字，后者总时长明显更长；用户感知到的卡顿还包括首个Token出现前的排队与处理时间。",
+          "pitfall": "只测总时长会掩盖问题：首Token慢和生成慢的优化手段不同，日志里应分开记录。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D003-09",
+          "type": "常见避坑",
+          "title": "先查状态码再取字段，别让二次报错掩盖真因",
+          "concept_tags": [
+            "error-response-handling",
+            "blind-field-access"
+          ],
+          "summary": "不先检查状态码就直接取choices，是新手最常见的掩盖式报错：原始错误被KeyError或下标错误盖住，排查方向全错。",
+          "example": "密钥写错时响应体是错误信息而不是choices，直接data[\"choices\"]只会抛KeyError，真正的401原因反而被盖住。",
+          "pitfall": "排障时先打印状态码和脱敏后的错误体再改代码；不要靠反复改prompt去猜一个鉴权或参数错误。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D003-10",
+          "type": "小练习",
+          "title": "亲手写一个状态码分类函数并用模拟数据测试",
+          "concept_tags": [
+            "exercise-error-classification"
+          ],
+          "summary": "写一个classify(status)函数：200返回成功，429与5xx返回可重试，其余4xx返回不可重试，并用一组模拟状态码验证每个分支。",
+          "example": "用模拟状态码[200, 400, 401, 429, 503]逐个测试函数，检查输出是否分别为成功、不可重试、不可重试、可重试、可重试。",
+          "pitfall": "练习时不要用真实密钥故意刷错误请求；先用模拟数据验证分类逻辑，再在真实调用里接入。",
+          "mastery": "未学",
+          "favorite": false
+        }
+      ],
+      "quiz": [
+        {
+          "point_id": "AI-D003-01",
+          "question": "你把temperature设得很低、top_p也设得保守，同一问题问两次回答仍有一处措辞不同，且事实未必对。正确理解是？",
+          "options": [
+            "A. 低温加低top_p后模型开始核查事实，回答必然正确",
+            "B. top_p是输出的最大Token数，调小就能保证每次一致",
+            "C. 两者共同影响采样发散程度，低温更稳定但不保证完全一致或正确",
+            "D. 只要温度为0附近，服务端就不再逐Token生成"
+          ],
+          "answer": "C",
+          "explanation": "top_p限定候选集合、温度调节挑选倾向，两者都不核查事实，低温也不保证逐字一致。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D003-02",
+          "question": "用requests调用聊天接口时，发送与接收的正确搭配是？",
+          "options": [
+            "A. 发送用json=payload传字典，接收用resp.json()得到字典",
+            "B. 发送用resp.json()，接收用json=payload",
+            "C. 两边都先dumps成字符串再处理",
+            "D. 两边都用loads把字典转成JSON"
+          ],
+          "answer": "A",
+          "explanation": "json=负责把字典序列化发出，response.json()负责把响应解析回字典，方向相反。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D003-03",
+          "question": "构造一次聊天补全请求时，下列放法正确的是？",
+          "options": [
+            "A. 把密钥写进messages的第一条内容里",
+            "B. 把model和messages拼进URL查询串",
+            "C. 把Authorization放进请求体、messages放进请求头",
+            "D. 请求头放鉴权与内容类型，请求体放model与messages"
+          ],
+          "answer": "D",
+          "explanation": "鉴权信息通常放请求头，模型与messages等业务参数放JSON请求体。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D003-04",
+          "question": "调用返回429状态码，最可能的含义是？",
+          "options": [
+            "A. 模型上下文窗口太小",
+            "B. 请求触发了限流，应降速或稍后重试",
+            "C. 密钥一定写错了",
+            "D. 响应JSON格式损坏"
+          ],
+          "answer": "B",
+          "explanation": "429是限流，属于请求方需降速或稍后重试的问题，不是参数格式或模型能力问题。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D003-05",
+          "question": "请求在30秒超时后抛异常，与收到503状态码相比，关键区别是？",
+          "options": [
+            "A. 它是网络层异常，服务端是否已处理并不确定，不能无脑立刻重发",
+            "B. 它等同于收到500状态码",
+            "C. 它说明参数不合法，改prompt即可",
+            "D. 它说明模型已经回答完但文本为空"
+          ],
+          "answer": "A",
+          "explanation": "超时是未拿到正常响应的网络层异常，与收到状态码的业务错误处理分支不同。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D003-06",
+          "question": "响应里finish_reason为length，意味着什么？",
+          "options": [
+            "A. 说明模型正常结束，回答完整",
+            "B. 说明触发了限流，需要重试同一请求",
+            "C. 说明输出被长度上限截断，回答可能不完整",
+            "D. 说明usage统计出错，与回答无关"
+          ],
+          "answer": "C",
+          "explanation": "finish_reason为length表示被长度上限截断，应调整长度或续写，而不是当完整答案使用。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D003-07",
+          "question": "下列哪种情况适合用指数退避重试？",
+          "options": [
+            "A. 401，密钥无效时多重试几次",
+            "B. 400，参数不合法时立刻连发三次",
+            "C. 403，无权限时缩短等待间隔重试",
+            "D. 429或503，等待时间递增地有限重试"
+          ],
+          "answer": "D",
+          "explanation": "401是鉴权问题，重试不会自愈；429与5xx才是可退避重试的暂时性错误。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D003-08",
+          "question": "同一问题要求输出1000字比输出50字慢很多，主要原因是？",
+          "options": [
+            "A. 模型对长回答做了事实核查，所以更慢",
+            "B. 输出逐Token生成，长度越长生成阶段越久",
+            "C. 长回答的请求头更大，网络传输占了绝大部分时间",
+            "D. 温度会自动随输出长度升高"
+          ],
+          "answer": "B",
+          "explanation": "输出逐Token生成，越长总时长越久；首Token延迟与生成速度要分开看。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D003-09",
+          "question": "代码直接取data[\"choices\"]抛KeyError，而实际响应是401错误体。正确排障顺序是？",
+          "options": [
+            "A. 先检查状态码并看脱敏后的错误体，再决定改哪里",
+            "B. 先改prompt措辞，多试几次",
+            "C. 先把temperature调低再重试",
+            "D. 先扩大上下文窗口再重试"
+          ],
+          "answer": "A",
+          "explanation": "先看状态码和错误体才能定位401真因，直接取choices只会产生掩盖性的二次报错。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D003-10",
+          "question": "classify函数对[200, 400, 401, 429, 503]的正确分类是？",
+          "options": [
+            "A. 200可重试，400成功，401可重试，429不可重试，503不可重试",
+            "B. 全部都可重试，次数越多越可靠",
+            "C. 200成功，400与401不可重试，429与503可重试",
+            "D. 只有503可重试，429应直接放弃"
+          ],
+          "answer": "C",
+          "explanation": "200成功，429与5xx可重试，其余4xx如400、401重试无意义。",
           "user_answer": null,
           "correct": null
         }
