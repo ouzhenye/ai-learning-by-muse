@@ -644,8 +644,8 @@
       "theme": "大模型API调用实战：HTTP请求、响应解析、状态码、错误处理与重试",
       "stage": "第1-2周：AI全景、Python基础与大模型API",
       "score": {
-        "answered": 0,
-        "correct": 0,
+        "answered": 10,
+        "correct": 7,
         "total": 10
       },
       "points": [
@@ -661,7 +661,7 @@
           "summary": "巩固：top_p是只在累计概率达到阈值的候选Token集合里采样，它与温度共同决定输出的发散程度；低温只是更稳定，既不保证每次完全一致，也不保证事实正确。",
           "example": "客服场景常把temperature设低、top_p也设得较保守求稳定；创意写作则放宽两者。即使温度很低，服务端实现与浮点计算的细微差异也可能让两次输出不完全相同。",
           "pitfall": "不要同时把temperature和top_p都大幅调动后猜效果；一次只改一个参数，并用多组样本评估，而不是看单次回答下结论。",
-          "mastery": "未学",
+          "mastery": "已懂",
           "favorite": false
         },
         {
@@ -675,7 +675,7 @@
           "summary": "巩固：发送时把Python字典交给requests的json=参数由它序列化为JSON请求体，接收时用response.json()把JSON响应解析回字典，方向正好相反。",
           "example": "resp = requests.post(url, json=payload, timeout=30) 发送字典；成功后 data = resp.json() 得到字典，再取 data[\"choices\"][0][\"message\"][\"content\"]。",
           "pitfall": "不要把payload先dumps成字符串再塞给json=，那样会多包一层字符串；也不要对已经是字典的data再调用loads。",
-          "mastery": "未学",
+          "mastery": "已懂",
           "favorite": false
         },
         {
@@ -689,7 +689,7 @@
           "summary": "一次大模型API调用通常是HTTP POST请求：方法与接口地址决定做什么，请求头携带鉴权与内容类型，请求体以JSON携带模型与messages等参数。",
           "example": "POST到聊天补全接口，headers里放Content-Type: application/json与Authorization，body里放model、messages、temperature等参数。",
           "pitfall": "把参数放进URL查询串、漏掉Content-Type或把密钥放进body，都是常见对接错误；先对照接口文档逐项核对四要素。",
-          "mastery": "未学",
+          "mastery": "已懂",
           "favorite": false
         },
         {
@@ -703,7 +703,7 @@
           "summary": "状态码先分大类：2xx表示成功，4xx多为请求方的问题（参数、鉴权、限流），5xx多为服务端问题；定位时再结合响应体的错误详情。",
           "example": "400多为参数不合法，401多为密钥无效或缺失，403多为无权限，429为触发限流，500/502/503多为服务端或网关暂时异常。",
           "pitfall": "只看状态码不够，同一状态码下还要读响应体里的错误信息定位具体参数；但日志里绝不能打印完整的Authorization头。",
-          "mastery": "未学",
+          "mastery": "已懂",
           "favorite": false
         },
         {
@@ -717,7 +717,7 @@
           "summary": "超时和连接失败是没拿到正常HTTP响应的网络层异常，状态码错误是已收到响应的业务层结果，两类错误要用不同的处理分支。",
           "example": "requests.post(url, json=payload, timeout=30) 表示等待超过30秒就抛超时异常；若返回429，则是已收到HTTP响应、由状态码处理。",
           "pitfall": "不设timeout时程序可能长时间挂死；超时也不等于服务端没处理，盲目立刻重发可能造成重复请求与重复计费。",
-          "mastery": "未学",
+          "mastery": "已懂",
           "favorite": false
         },
         {
@@ -732,7 +732,7 @@
           "summary": "解析响应不只取回复文本，还要看finish_reason判断是正常结束还是被截断，并用usage统计Token消耗，为成本与长度控制留数据。",
           "example": "先确认状态码成功，再取choices[0].message.content作为回复，同时记录usage里的输入/输出Token数和finish_reason是否为stop。",
           "pitfall": "finish_reason为length说明输出被长度上限截断，不能把半截回答当完整结果；取字段前先判空，避免空choices导致下标错误。",
-          "mastery": "未学",
+          "mastery": "已懂",
           "favorite": false
         },
         {
@@ -746,7 +746,7 @@
           "summary": "只对429和5xx等暂时性错误做有限次重试，等待时间按指数退避递增；成功时用return把结果交回调用处，确定性错误直接失败并保留状态码。",
           "example": "for attempt in range(3):\n    resp = requests.post(url, json=payload, timeout=30)\n    if resp.status_code == 200:\n        return resp.json()\n    if resp.status_code not in (429, 500, 502, 503):\n        break\n    time.sleep(2 ** attempt)\nraise RuntimeError(resp.status_code)",
           "pitfall": "400、401这类请求本身的问题重试多少次都不会变好；重试次数要有上限，等待时间要递增，避免把限流打得更严重。",
-          "mastery": "未学",
+          "mastery": "已懂",
           "favorite": false
         },
         {
@@ -761,7 +761,7 @@
           "summary": "API延迟由网络往返、服务端排队、处理输入和逐Token生成输出共同构成，输出越长总时长通常越久，因此要区分首Token延迟与生成速度。",
           "example": "同样的问题要求输出50字和输出1000字，后者总时长明显更长；用户感知到的卡顿还包括首个Token出现前的排队与处理时间。",
           "pitfall": "只测总时长会掩盖问题：首Token慢和生成慢的优化手段不同，日志里应分开记录。",
-          "mastery": "未学",
+          "mastery": "已懂",
           "favorite": false
         },
         {
@@ -775,7 +775,7 @@
           "summary": "不先检查状态码就直接取choices，是新手最常见的掩盖式报错：原始错误被KeyError或下标错误盖住，排查方向全错。",
           "example": "密钥写错时响应体是错误信息而不是choices，直接data[\"choices\"]只会抛KeyError，真正的401原因反而被盖住。",
           "pitfall": "排障时先打印状态码和脱敏后的错误体再改代码；不要靠反复改prompt去猜一个鉴权或参数错误。",
-          "mastery": "未学",
+          "mastery": "已懂",
           "favorite": false
         },
         {
@@ -788,7 +788,7 @@
           "summary": "写一个classify(status)函数：200返回成功，429与5xx返回可重试，其余4xx返回不可重试，并用一组模拟状态码验证每个分支。",
           "example": "用模拟状态码[200, 400, 401, 429, 503]逐个测试函数，检查输出是否分别为成功、不可重试、不可重试、可重试、可重试。",
           "pitfall": "练习时不要用真实密钥故意刷错误请求；先用模拟数据验证分类逻辑，再在真实调用里接入。",
-          "mastery": "未学",
+          "mastery": "已懂",
           "favorite": false
         }
       ],
@@ -804,8 +804,8 @@
           ],
           "answer": "C",
           "explanation": "top_p限定候选集合、温度调节挑选倾向，两者都不核查事实，低温也不保证逐字一致。",
-          "user_answer": null,
-          "correct": null
+          "user_answer": "C",
+          "correct": true
         },
         {
           "point_id": "AI-D003-02",
@@ -818,8 +818,8 @@
           ],
           "answer": "A",
           "explanation": "json=负责把字典序列化发出，response.json()负责把响应解析回字典，方向相反。",
-          "user_answer": null,
-          "correct": null
+          "user_answer": "A",
+          "correct": true
         },
         {
           "point_id": "AI-D003-03",
@@ -832,8 +832,8 @@
           ],
           "answer": "D",
           "explanation": "鉴权信息通常放请求头，模型与messages等业务参数放JSON请求体。",
-          "user_answer": null,
-          "correct": null
+          "user_answer": "C",
+          "correct": false
         },
         {
           "point_id": "AI-D003-04",
@@ -846,8 +846,8 @@
           ],
           "answer": "B",
           "explanation": "429是限流，属于请求方需降速或稍后重试的问题，不是参数格式或模型能力问题。",
-          "user_answer": null,
-          "correct": null
+          "user_answer": "B",
+          "correct": true
         },
         {
           "point_id": "AI-D003-05",
@@ -860,8 +860,8 @@
           ],
           "answer": "A",
           "explanation": "超时是未拿到正常响应的网络层异常，与收到状态码的业务错误处理分支不同。",
-          "user_answer": null,
-          "correct": null
+          "user_answer": "A",
+          "correct": true
         },
         {
           "point_id": "AI-D003-06",
@@ -874,8 +874,8 @@
           ],
           "answer": "C",
           "explanation": "finish_reason为length表示被长度上限截断，应调整长度或续写，而不是当完整答案使用。",
-          "user_answer": null,
-          "correct": null
+          "user_answer": "C",
+          "correct": true
         },
         {
           "point_id": "AI-D003-07",
@@ -888,8 +888,8 @@
           ],
           "answer": "D",
           "explanation": "401是鉴权问题，重试不会自愈；429与5xx才是可退避重试的暂时性错误。",
-          "user_answer": null,
-          "correct": null
+          "user_answer": "D",
+          "correct": true
         },
         {
           "point_id": "AI-D003-08",
@@ -902,8 +902,8 @@
           ],
           "answer": "B",
           "explanation": "输出逐Token生成，越长总时长越久；首Token延迟与生成速度要分开看。",
-          "user_answer": null,
-          "correct": null
+          "user_answer": "C",
+          "correct": false
         },
         {
           "point_id": "AI-D003-09",
@@ -916,8 +916,8 @@
           ],
           "answer": "A",
           "explanation": "先看状态码和错误体才能定位401真因，直接取choices只会产生掩盖性的二次报错。",
-          "user_answer": null,
-          "correct": null
+          "user_answer": "A",
+          "correct": true
         },
         {
           "point_id": "AI-D003-10",
@@ -930,6 +930,301 @@
           ],
           "answer": "C",
           "explanation": "200成功，429与5xx可重试，其余4xx如400、401重试无意义。",
+          "user_answer": "A",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "date": "2026-12-31",
+      "theme": "流式输出与多轮对话：stream逐字返回、历史拼接、上下文截断与摘要",
+      "stage": "第1-2周：AI全景、Python基础与大模型API",
+      "score": {
+        "answered": 0,
+        "correct": 0,
+        "total": 10
+      },
+      "points": [
+        {
+          "id": "AI-D004-01",
+          "type": "核心概念",
+          "title": "流式请求只是多一个开关，请求结构没有变",
+          "concept_tags": [
+            "streaming-request-flag",
+            "streaming-request-structure"
+          ],
+          "summary": "巩固：开启流式输出通常是在请求体里加 stream=true，鉴权与内容类型仍放请求头，model 与 messages 仍放请求体，变的只是响应从一次性返回变成持续推送。",
+          "example": "headers 放 Authorization 与 Content-Type；body 放 {\"model\": ..., \"messages\": [...], \"stream\": true}。",
+          "pitfall": "不要因为改成流式就把密钥挪进 body 或把 messages 拼到 URL；先按四要素核对，再看流式解析。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D004-02",
+          "type": "核心概念",
+          "title": "流式输出改善的是等待感，不是总生成时间",
+          "concept_tags": [
+            "streaming-perceived-latency",
+            "first-token-experience"
+          ],
+          "summary": "巩固：流式让用户在首个 Token 生成后就看到文字，明显缩短干等感，但逐 Token 生成的总时长基本不变，输出越长仍越久。",
+          "example": "生成 1000 字仍需逐个产出；流式只是第 1 个字先到屏幕，而不是 1000 字同时生成完。",
+          "pitfall": "把流式当成提速手段会误判性能；测速仍要分开记录首 Token 延迟与总时长。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D004-03",
+          "type": "核心概念",
+          "title": "流式响应是一串小片段，要拼起来才是完整回答",
+          "concept_tags": [
+            "sse-chunks",
+            "delta-content"
+          ],
+          "summary": "服务端以事件流（常见为 SSE）逐段推送 chunk，每段通常只含一小段增量文本 delta，客户端要按顺序累加，收到结束标记才算完成。",
+          "example": "依次收到“你”“好”“，我是”……，累加成完整句子；常见结束标记为 [DONE]（以所用接口文档为准）。",
+          "pitfall": "一个 chunk 不等于一个完整词，也不等于一条完整 JSON 回答；不要对半截文本做最终解析。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D004-04",
+          "type": "核心概念",
+          "title": "多轮对话要把模型的回复也写回历史",
+          "concept_tags": [
+            "conversation-history-append",
+            "assistant-turn-recording"
+          ],
+          "summary": "每轮结束后，要把用户问题和模型完整回复按顺序追加进 messages，下一轮连同新问题一起发送，模型才能接上上下文。",
+          "example": "messages 依次为 system、user 问题1、assistant 回复1、user 问题2；漏掉 assistant 回复1，模型就不知道自己说过什么。",
+          "pitfall": "只追加用户问题、不追加模型回复，会让对话像失忆又自相矛盾；顺序也不能打乱。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D004-05",
+          "type": "核心概念",
+          "title": "历史太长时要截断或摘要，但要保住关键信息",
+          "concept_tags": [
+            "context-truncation",
+            "conversation-summary"
+          ],
+          "summary": "当历史接近上下文上限，常见做法是保留 system 规则与最近若干轮，把更早内容压缩成摘要，而不是从头硬删导致规则和关键事实丢失。",
+          "example": "保留 system + 一段“此前已确认预算与截止日”的摘要 + 最近 6 轮对话，再继续提问。",
+          "pitfall": "只按条数截断可能删掉关键约束；摘要也会丢细节，重要数字与决定应单独结构化保存。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D004-06",
+          "type": "案例",
+          "title": "聊天界面逐字显示与“停止生成”背后的取舍",
+          "concept_tags": [
+            "streaming-ui-case",
+            "stop-generation"
+          ],
+          "summary": "产品用流式逐字显示降低等待感，并提供停止生成按钮；用户中途停止时，已生成部分是否计费、是否写入历史，都需要产品规则明确。",
+          "example": "用户点停止后，界面保留半截回答并标注已停止；下一轮是否把半截内容发给模型，要按规则决定。",
+          "pitfall": "停止生成不等于服务端立刻停下或不计费；不要默认半截回答就是完整结论。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D004-07",
+          "type": "代码",
+          "title": "用 requests 逐行读取流式响应并累加文本",
+          "concept_tags": [
+            "python-streaming-parse",
+            "iter-lines"
+          ],
+          "summary": "发送时加 stream=True，逐行读取以 data: 开头的事件，跳过结束标记，解析每段 JSON 后累加 delta 文本（字段名以接口文档为准）。",
+          "example": "resp = requests.post(url, headers=headers, json={**payload, \"stream\": True}, timeout=60, stream=True)\nfull = \"\"\nfor line in resp.iter_lines():\n    if not line or not line.startswith(b\"data:\"): continue\n    data = line[5:].strip()\n    if data == b\"[DONE]\": break\n    chunk = json.loads(data)\n    full += chunk[\"choices\"][0][\"delta\"].get(\"content\", \"\")",
+          "pitfall": "别忘了先查状态码；流式连接中途断开时 full 只是半截结果，要标记未完成而不是当成功。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D004-08",
+          "type": "底层原理",
+          "title": "API 本身无状态，记忆是客户端每次重发的",
+          "concept_tags": [
+            "stateless-api",
+            "history-resend-cost"
+          ],
+          "summary": "主流对话 API 不保存你的会话状态，所谓记忆来自客户端每轮重发全部历史，因此轮次越多，输入 Token 与成本累积越快。",
+          "example": "第 20 轮要重发前 19 轮内容；哪怕新问题只有一句话，输入也可能已经很长。",
+          "pitfall": "以为服务端会记住对话而只发新问题，是多轮应用最常见的失忆原因。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D004-09",
+          "type": "常见避坑",
+          "title": "半截回答写回历史，会污染后续对话",
+          "concept_tags": [
+            "partial-response-history",
+            "incomplete-turn-pitfall"
+          ],
+          "summary": "流式中断、超时或被截断时，若把半截 assistant 回复当完整回复写入历史，后续轮次会把未说完的话当既定事实继续推理。",
+          "example": "回复停在“预算是”就断开，下一轮模型可能顺着半句编出数字；应标记未完成并决定重问或丢弃该轮。",
+          "pitfall": "只看有没有文本就存历史不够，还要看是否正常结束（如结束标记或 finish_reason）。",
+          "mastery": "未学",
+          "favorite": false
+        },
+        {
+          "id": "AI-D004-10",
+          "type": "小练习",
+          "title": "亲手写一个保留 system 与最近轮次的裁剪函数",
+          "concept_tags": [
+            "exercise-trim-history",
+            "sliding-window-history"
+          ],
+          "summary": "写 trim(messages, keep_last) 函数：始终保留第一条 system，再保留最近 keep_last 条，并用模拟多轮数据验证顺序与条数。",
+          "example": "输入 system + 10 条历史、keep_last=4，输出应为 system + 最后 4 条，且顺序不变。",
+          "pitfall": "裁剪时不要把 assistant 回复和它对应的 user 问题拆得只剩一半却不自知；真实项目还要考虑 Token 数而不只是条数。",
+          "mastery": "未学",
+          "favorite": false
+        }
+      ],
+      "quiz": [
+        {
+          "point_id": "AI-D004-01",
+          "question": "把普通调用改成流式输出时，下列改法正确的是？",
+          "options": [
+            "A. 把 Authorization 从请求头移到请求体",
+            "B. 请求头仍放鉴权，请求体在 model 与 messages 之外加 stream=true",
+            "C. 把 messages 拼进 URL，请求体只留 stream",
+            "D. 不再需要 Content-Type，因为响应变成流"
+          ],
+          "answer": "B",
+          "explanation": "流式只改变响应方式，请求四要素的放法不变。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D004-02",
+          "question": "开启流式后用户觉得快了很多，但生成 1000 字的总时长几乎没变。原因是？",
+          "options": [
+            "A. 流式让模型跳过了逐 Token 生成",
+            "B. 流式只适用于短回答",
+            "C. 温度被流式自动调低了",
+            "D. 流式让首个 Token 先显示，改善等待感，总生成量不变"
+          ],
+          "answer": "D",
+          "explanation": "流式改善的是首字到达与等待感，不是总生成速度。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D004-03",
+          "question": "流式接口连续推来几段 chunk，每段只有一小截文本。客户端正确处理是？",
+          "options": [
+            "A. 按顺序累加每段 delta，收到结束标记才视为完整",
+            "B. 只保留最后一段，因为它包含全文",
+            "C. 每段都当成一条独立完整回答展示",
+            "D. 把几段倒序拼接以恢复原句"
+          ],
+          "answer": "A",
+          "explanation": "chunk 是增量片段，必须顺序累加到结束标记。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D004-04",
+          "question": "第二轮提问时模型不知道自己上一轮承诺了什么，最可能漏了哪一步？",
+          "options": [
+            "A. 没把 temperature 设为 0",
+            "B. 没把 system 改成 user",
+            "C. 没把上一轮 assistant 回复追加进 messages 历史",
+            "D. 没开启流式输出"
+          ],
+          "answer": "C",
+          "explanation": "模型靠重发的历史接上下文，自己的回复也必须回填。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D004-05",
+          "question": "对话历史快撑满上下文窗口时，较稳妥的处理是？",
+          "options": [
+            "A. 从第一条开始硬删，包括 system 规则",
+            "B. 保留 system 与最近轮次，把更早内容压成摘要并保住关键事实",
+            "C. 把全部历史重复发送两遍以免遗忘",
+            "D. 只保留最长的一条消息"
+          ],
+          "answer": "B",
+          "explanation": "截断要保规则与近期上下文，摘要也要保住关键决定。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D004-06",
+          "question": "用户在流式生成中途点了“停止生成”，产品上不能默认的是？",
+          "options": [
+            "A. 界面可以保留已显示的部分",
+            "B. 需要决定半截内容是否写入历史",
+            "C. 需要向用户标明回答未完成",
+            "D. 服务端一定立刻停止且绝不计费"
+          ],
+          "answer": "D",
+          "explanation": "停止的计费与服务端行为取决于接口规则，不能想当然。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D004-07",
+          "question": "用 requests 读取 SSE 式流式响应时，哪组做法正确？",
+          "options": [
+            "A. 不设 stream 参数，等完整 JSON 后再 iter_lines",
+            "B. 把每行都直接当最终回答存入历史",
+            "C. stream=True 后逐行读 data: 事件、跳过结束标记并累加 delta",
+            "D. 只读第一行，因为第一段包含全部文本"
+          ],
+          "answer": "C",
+          "explanation": "流式解析的核心是逐行读事件、累加增量、识别结束。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D004-08",
+          "question": "为什么多轮对话越聊越贵，哪怕新问题很短？",
+          "options": [
+            "A. API 无状态，客户端每轮要重发全部历史，输入 Token 随轮次累积",
+            "B. 模型每轮都会重新训练一次",
+            "C. 流式输出按轮次翻倍收费是固定规则",
+            "D. system 角色每轮自动变长"
+          ],
+          "answer": "A",
+          "explanation": "记忆靠重发历史实现，输入长度随轮次增长。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D004-09",
+          "question": "流式连接中途断开，只收到半截回答。最不该做的是？",
+          "options": [
+            "A. 标记本轮未完成",
+            "B. 决定重问或丢弃这一轮",
+            "C. 检查是否收到结束标记",
+            "D. 把半截回答当完整 assistant 回复写回历史继续聊"
+          ],
+          "answer": "D",
+          "explanation": "半截内容入历史会被后续轮次当既定事实，污染上下文。",
+          "user_answer": null,
+          "correct": null
+        },
+        {
+          "point_id": "AI-D004-10",
+          "question": "trim(messages, keep_last=4) 输入 system 加 10 条历史，期望输出是？",
+          "options": [
+            "A. 只剩最后 4 条，system 被删掉",
+            "B. system 加最后 4 条，顺序不变",
+            "C. system 加最前 4 条历史",
+            "D. 全部 11 条原样返回"
+          ],
+          "answer": "B",
+          "explanation": "裁剪要保 system 规则并保留最近轮次。",
           "user_answer": null,
           "correct": null
         }
